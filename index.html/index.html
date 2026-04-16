@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laxmi Portfolio | AI & Web Developer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CSS STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0b0b0b; 
+            color: #e0e0e0;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(11, 11, 11, 0.95);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #d4af37;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li { margin-left: 35px; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: #d4af37; }
+
+        /* Hero Section & Animations */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0b0b0b 100%);
+            padding: 0 10%;
+        }
+
+        .profile-pic {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            border: 3px solid #d4af37;
+            padding: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+            animation: float 4s ease-in-out infinite; /* Image Animation */
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            color: #fff;
+            margin-bottom: 10px;
+            animation: fadeInUp 1.2s ease-out forwards; /* Name Animation */
+        }
+
+        .hero-content span { color: #d4af37; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Common Section Styling */
+        section { padding: 100px 10%; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #d4af37;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        h3 { font-family: 'Playfair Display', serif; color: #d4af37; margin-bottom: 15px; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        /* Skills Grid */
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .skill-item i { font-size: 2.8rem; color: #d4af37; margin-bottom: 10px; transition: 0.3s; }
+        .skill-item:hover i { transform: scale(1.2); color: #fff; }
+
+        /* Services Grid */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .btn-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #d4af37;
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-link:hover { background: #d4af37; color: #0b0b0b; }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">LAXMI</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="profile-pic">
+            <img src="https://res.cloudinary.com/dcb0rwlps/image/upload/v1772520739/WhatsApp_Image_2026-03-03_at_10.54.40_AM_ddisgh.jpg" alt="Laxmi Bandla">
+        </div>
+        <div class="hero-content">
+            <h1>Hi, I'm <span>Bandla Laxmi</span></h1>
+            <p style="letter-spacing: 4px; color: #d4af37; font-weight: 300; margin-bottom: 20px;">INNOVATOR | DEVELOPER | AI ENTHUSIAST</p>
+            <p style="max-width: 700px; margin: 0 auto; color: #aaa; font-weight: 300;">
+                I am Bandla Laxmi, a passionate Full-Stack Developer and Web Designer with a focus on building intelligent, user-centric digital solutions. Currently pursuing my BTech at Sri Indu College.
+                Hands on experience in Web pages,Web applications,Excel,PowerPoint,Canvas and Microsoft office. I am eager to contribute my skills and creativity to innovative projects that make a meaningful impact.Familiar with business strategy, market research, and stakeholder communication; quick learner and proactive team player
+focused on delivering impactful, data-driven solutions.
+            </p>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="services-container">
+            <div class="card">
+                <h3>💻 Web Development</h3>
+                <p>Custom, responsive webpage creation and full-stack project development tailored to your needs.</p>
+            </div>
+            <div class="card">
+                <h3>🎓 Academic Tutoring</h3>
+                <p>Personalized tuition for all subjects up to 12th grade, focusing on clarity and concept mastery.</p>
+            </div>
+            <div class="card">
+                <h3>🐍 Technical Teaching</h3>
+                <p>Specialized coaching in Python programming, HTML architecture, and CSS styling for beginners.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>Professional Journey</h2>
+        <div class="card">
+            <h3>AI/ML Intern | TEDMAX Innovations</h3>
+            <p style="color: #d4af37; font-weight: 600;">Feb 2026 – Apr 2026</p>
+            <p>Applied machine learning concepts to real-world cybersecurity and healthcare problems.
+            <p> Developed **Aegis AI** and **Smart Hospital Queue** to optimize operational efficiency and security.</p>
+        </div>
+
+        <div class="card">
+            <h3>Web Development Intern | Pinnacle Labs</h3>
+            <p style="color: #d4af37; font-weight: 600;">March 2026 – Present</p>
+            <p>Managing a high-intensity residency focused on building scalable, user-centric web applications. Successfully delivered three core projects, bridging the gap between design concepts and functional code.</p>
+            <p> Developed *Portfolio Websites* and *Weather Dashboard*. </p>
+        </div>
+
+        <div class="card">
+            <h3>Web Development Intern | The Developers Arena</h3>
+            <p>Completed a structured residency focused on full-stack development, practical project work, and architectural mentorship.</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Technical Expertise</h2>
+        <div class="skill-grid">
+            <div class="skill-item"><i class="fab fa-python"></i><p>Python</p></div>
+            <div class="skill-item"><i class="fab fa-html5"></i><p>HTML5</p></div>
+            <div class="skill-item"><i class="fab fa-css3-alt"></i><p>CSS3</p></div>
+            <div class="skill-item"><i class="fab fa-js"></i><p>JavaScript</p></div>
+            <div class="skill-item"><i class="fab fa-github"></i><p>GitHub</p></div>
+            <div class="skill-item"><i class="fas fa-palette"></i><p>Canva</p></div>
+            <div class="skill-item"><i class="fas fa-file-excel"></i><p>Excel</p></div>
+            <div class="skill-item"><i class="fas fa-file-powerpoint"></i><p>PowerPoint</p></div>
+            <div class="skill-item"><i class="fas fa-briefcase"></i><p>MS Office</p></div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Featured Work</h2>
+        <div class="card">
+            <h3>🚀 Aegis AI</h3>
+            <p>AI-powered phishing URL detection web app for real-time cybersecurity protection.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;"><strong>Tech:</strong> Python, Flask, VS Code, Render</p>
+            <a href="https://aegisai-ho00.onrender.com" target="_blank" class="btn-link">View Live Project →</a>
+        </div>
+        <div class="card">
+            <h3>🌦 Sky Vision</h3>
+            <p>Interactive weather dashboard providing real-time data through advanced API integration.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;"><strong>Tech:</strong> JavaScript, Node.js, Vercel</p>
+            <a href="https://sky-vision-8bjr.vercel.app" target="_blank" class="btn-link">Live Project →</a>
+        </div>
+        
+        <div class="card">
+            <h3>🏥 Smart Hospital Queue</h3>
+            <p>Digital management system designed to reduce patient waiting times and optimize hospital flow.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;"><strong>Tech:</strong> HTML, CSS, JavaScript, Netlify</p>
+            <a href="https://stunning-cucurucho-300754.netlify.app/" target="_blank" class="btn-link">View Live Project →</a>
+        </div>
+    </section>
+
+    <section id="contact" style="text-align: center; border-bottom: none;">
+        <h2>Get In Touch</h2>
+        <p style="margin-bottom: 30px; opacity: 0.8;">Available for internships and collaborations.</p>
+        <div style="font-size: 1.1rem;">
+            <p>📧 <a href="mailto:laxmibandla963@gmail.com" style="color: #d4af37; text-decoration: none;">laxmibandla963@gmail.com</a></p>
+            <p style="margin-top: 15px;">🔗 <a href="https://www.linkedin.com/in/bandla-laxmi-616671340" target="_blank" style="color: #d4af37; text-decoration: none;">LinkedIn Profile</a></p>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; font-size: 0.8rem; opacity: 0.5; background: #070707;">
+        &copy; 2026 Bandla Laxmi. Crafted with Gold & Obsidian.
+    </footer>
+
+</body>
+</html>
